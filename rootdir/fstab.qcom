@@ -1,0 +1,7 @@
+# This SDK's ueventd creates /dev/block/by-name/<partition> for eMMC GPT.
+# Full table for fs_mgr consumers, not the second-stage mount_all input.
+# /system and /vendor are mounted from the DT in first-stage init.
+# Keep /data options in sync with fstab.grover.data; do not auto-format userdata.
+/dev/block/by-name/system    /system   ext4  ro,barrier=1                                 wait
+/dev/block/by-name/oem       /vendor   squashfs ro,offset=65536                           wait
+/dev/block/by-name/userdata  /data     ext4  nosuid,nodev,barrier=1,noauto_da_alloc,discard wait,check,encryptable=footer

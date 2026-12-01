@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KOCO: Scale the stock accidental-touch gate for the 204px panel. -->
+    <dimen name="unlock_falsing_threshold">36dp</dimen>
+</resources>

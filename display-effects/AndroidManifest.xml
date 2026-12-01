@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KOCO: Only system-signed callers such as Settings can open the controls. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.grover.displayeffects"
+    android:sharedUserId="android.uid.system">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="27" />
+    <application android:label="@string/title" android:allowBackup="false"
+        android:theme="@android:style/Theme.DeviceDefault.Settings">
+        <activity android:name=".DisplayEffectsActivity" android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS" />
+    </application>
+</manifest>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KOCO: A short, paged QS grid that leaves room for the header. -->
+    <integer name="quick_settings_num_columns">2</integer>
+    <integer name="quick_settings_num_rows">1</integer>
+    <integer name="quick_settings_num_rows_portrait">1</integer>
+    <dimen name="qs_tile_height">76dp</dimen>
+    <dimen name="qs_tile_margin">5dp</dimen>
+    <dimen name="qs_tile_margin_top">5dp</dimen>
+</resources>

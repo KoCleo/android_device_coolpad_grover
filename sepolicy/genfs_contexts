@@ -1,0 +1,5 @@
+genfscon sysfs /devices/soc.0/78ba000.spi/spi_master/spi0/spi0.0/leds/lcd-backlight/brightness u:object_r:sysfs_leds:s0
+# KOCO: Keep display speed policy on the one panel node.
+genfscon sysfs /devices/soc.0/78ba000.spi/spi_master/spi0/spi0.0/display_profile u:object_r:sysfs_grover_display_profile:s0
+genfscon sysfs /devices/soc.0/87c00000.qcom,rmtfs_sharedmem/uio u:object_r:grover_rmt_uio_sysfs:s0
+genfscon sysfs /class/uio u:object_r:grover_rmt_uio_sysfs:s0

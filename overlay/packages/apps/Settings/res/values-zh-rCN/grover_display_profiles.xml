@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grover_display_balanced">均衡模式</string>
+    <string name="grover_display_fast">高帧率模式</string>
+    <string name="grover_display_details">均衡模式省电刚好，高帧率爽飞流畅。</string>
+    <string name="grover_display_unavailable">当前内核不支持切换屏幕速度。</string>
+    <string name="grover_display_failed">屏幕速度切换失败。</string>
+</resources>

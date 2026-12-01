@@ -1,0 +1,64 @@
+# Grover's original daemon sees a volatile shadow set rather than eMMC.
+on post-fs
+    mkdir /mnt/grover-rmt 0700 root root
+    # /mnt is an init-owned tmpfs on this product.
+    restorecon /mnt/grover-rmt
+
+on post-fs-data
+    mkdir /data/vendor/grover-audio 0700 root root
+    restorecon /data/vendor/grover-audio
+
+# Auto-enable only after Android/ADB are usable. A retained startup guard
+# leaves the phone booted but audio off after an early modem watchdog reset.
+on property:sys.boot_completed=1 && property:persist.vendor.grover.audio.off=0
+    setprop vendor.grover.audio.enable 1
+
+on property:persist.vendor.grover.audio.off=1
+    setprop vendor.grover.audio.enable 0
+
+on property:vendor.grover.audio.enable=1
+    setprop vendor.grover.audio.snapshot pending
+    setprop vendor.grover.audio.mdsp pending
+    start grover-rmt-snapshot
+
+on property:vendor.grover.audio.snapshot=ready && property:vendor.grover.audio.enable=1
+    start grover-rmt
+    start grover-mdsp
+
+on property:vendor.grover.audio.mdsp=ready && property:sys.boot_completed=1
+    restart audioserver
+
+on property:init.svc.grover-rmt=stopped && property:vendor.grover.audio.mdsp=ready
+    stop grover-mdsp
+    setprop vendor.grover.audio.mdsp failed
+
+on property:vendor.grover.audio.mdsp=failed
+    stop grover-rmt
+
+on property:vendor.grover.audio.enable=0
+    stop grover-mdsp
+    stop grover-rmt
+    stop grover-rmt-snapshot
+    setprop vendor.grover.audio.mdsp disabled
+    setprop vendor.grover.audio.snapshot idle
+
+service grover-rmt-snapshot /vendor/bin/grover_audio_init snapshot
+    class late_start
+    user root
+    group root
+    disabled
+    oneshot
+
+service grover-rmt /vendor/bin/grover_rmt_exec
+    class late_start
+    user root
+    group root
+    disabled
+    oneshot
+
+service grover-mdsp /vendor/bin/grover_audio_init hold
+    class late_start
+    user root
+    group root
+    disabled
+    oneshot

@@ -1,0 +1,8 @@
+# GPU shares memory with app clients; access remains restricted by SELinux.
+/dev/kgsl-3d0  0666  system  graphics
+/dev/ion       0664  system  graphics
+
+/dev/wcnss_wlan 0660 system wifi
+/dev/wcnss_ctrl 0660 system wifi
+/dev/smd2       0660 bluetooth bluetooth
+/dev/smd3       0660 bluetooth bluetooth

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KOCO: Grover display submenu label. -->
+    <string name="grover_display_effects_title">Display performance</string>
+</resources>

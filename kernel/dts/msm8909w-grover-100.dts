@@ -1,0 +1,7 @@
+/dts-v1/;
+
+/include/ "msm8909w-grover-stock.dtsi"
+
+/ {
+	zeusis,board-id = <0x100>;
+};

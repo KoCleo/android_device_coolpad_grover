@@ -1,0 +1,6 @@
+# Grover second-stage mount_all: first-stage init mounts /system and /vendor from DT.
+# Match fstab.qcom and leave userdata formatting disabled.
+/dev/block/by-name/userdata  /data     ext4  nosuid,nodev,barrier=1,noauto_da_alloc,discard wait,check,encryptable=footer
+
+# 128 MiB compressed RAM swap; never targets disk-backed userdata.
+/dev/block/zram0 none swap defaults zramsize=134217728

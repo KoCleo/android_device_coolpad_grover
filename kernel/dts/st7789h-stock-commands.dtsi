@@ -1,0 +1,67 @@
+// Stock Grover ST7789H command profiles (3.18.24-g3a749c7).
+// Data-only reference; neither profile is enabled or selected by the 3.10 DT.
+// Records use the Qualcomm MDSS SPI binding: wait_ms, byte_count, command, data.
+// Source: st7789_boyi_on_cmds, st7789_boe_on_cmds, st7789_gen_off_cmds.
+// Stock on() can skip the final three records on the continuous-splash path.
+/ {
+	grover_st7789h_boyi: panel-st7789h-boyi {
+		status = "disabled";
+		qcom,mdss-spi-on-command = [
+			00 02 36 00
+			00 02 3a 05
+			00 01 21
+			00 05 2a 00 00 00 ef
+			00 05 2b 00 00 00 cb
+			00 06 b2 7f 7f 00 33 33
+			00 02 b7 35
+			00 02 bb 16
+			00 02 c0 2c
+			00 02 c2 01
+			00 02 c3 03
+			00 02 c4 20
+			00 02 c6 06
+			00 03 d0 a4 a1
+			00 0f e0 d0 04 08 08 08 25 2a 43 42 2b 18 18 22 23
+			00 0f e1 d0 03 07 08 05 23 2a 43 42 2b 1a 1a 22 23
+			00 03 44 00 00
+			00 02 35 00
+			78 01 11
+			14 01 29
+			00 01 2c
+		];
+		qcom,mdss-spi-off-command = [
+			00 01 28
+			00 01 10
+		];
+	};
+	grover_st7789h_boe: panel-st7789h-boe {
+		status = "disabled";
+		qcom,mdss-spi-on-command = [
+			00 02 36 00
+			00 02 3a 05
+			00 01 21
+			00 05 2a 00 00 00 ef
+			00 05 2b 00 00 00 cb
+			00 06 b2 7f 7f 00 33 33
+			00 02 b7 35
+			00 02 bb 1f
+			00 02 c0 2c
+			00 02 c2 01
+			00 02 c3 12
+			00 02 c4 20
+			00 02 c6 1f
+			00 03 d0 a4 a1
+			00 0f e0 d0 08 11 08 0c 15 39 33 50 36 13 14 29 2d
+			00 0f e1 d0 08 10 08 06 06 39 44 51 0b 16 14 2f 31
+			00 03 44 00 00
+			00 02 35 00
+			78 01 11
+			14 01 29
+			00 01 2c
+		];
+		qcom,mdss-spi-off-command = [
+			00 01 28
+			00 01 10
+		];
+	};
+};

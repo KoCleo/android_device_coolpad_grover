@@ -1,0 +1,9 @@
+<resources>
+    <!-- KOCO: 说明是 SPI 像素传输速度。 -->
+    <string name="title">显示性能</string>
+    <string name="balanced">均衡模式</string>
+    <string name="fast">高帧率模式</string>
+    <string name="details">均衡模式省电刚好，高帧率爽飞流畅。</string>
+    <string name="unavailable">当前内核不支持切换屏幕速度。</string>
+    <string name="failed">屏幕速度切换失败。</string>
+</resources>

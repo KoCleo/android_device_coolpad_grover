@@ -1,0 +1,52 @@
+type grover_rmt_init, domain;
+type grover_rmt_init_exec, exec_type, vendor_file_type, file_type;
+type grover_rmt_daemon, domain;
+type grover_rmt_daemon_exec, exec_type, vendor_file_type, file_type;
+type grover_rmt_blob, exec_type, vendor_file_type, file_type;
+type grover_rmt_nv_block, dev_type;
+type grover_mdsp_dev, dev_type;
+type grover_rmt_smemlog, dev_type;
+type grover_rmt_shadow, file_type;
+type grover_audio_state_file, file_type, data_file_type;
+type grover_rmt_uio_sysfs, fs_type, sysfs_type;
+type grover_audio_prop, property_type;
+
+init_daemon_domain(grover_rmt_init)
+init_daemon_domain(grover_rmt_daemon)
+set_prop(grover_rmt_init, grover_audio_prop)
+set_prop(init, grover_audio_prop)
+userdebug_or_eng(`set_prop(shell, grover_audio_prop)')
+write_logd(grover_rmt_init)
+write_logd(grover_rmt_daemon)
+
+# Only the native snapshot helper can read the physical partitions, and no
+# device-specific domain is ever granted permission to write them.
+allow grover_rmt_init block_device:dir search;
+allow grover_rmt_init grover_rmt_nv_block:blk_file { getattr open read };
+allow grover_rmt_init grover_rmt_shadow:dir rw_dir_perms;
+allow grover_rmt_init grover_rmt_shadow:file create_file_perms;
+allow grover_rmt_init system_data_file:dir search;
+allow grover_rmt_init grover_audio_state_file:dir rw_dir_perms;
+allow grover_rmt_init grover_audio_state_file:file create_file_perms;
+allow grover_rmt_init grover_mdsp_dev:chr_file { getattr open read };
+allow grover_rmt_init audio_device:dir search;
+allow grover_rmt_init audio_device:chr_file getattr;
+allow grover_rmt_init self:socket create_socket_perms;
+allowxperm grover_rmt_init self:socket ioctl 0xc302;
+
+allow grover_rmt_daemon grover_rmt_blob:file { rx_file_perms execute_no_trans };
+allow grover_rmt_daemon self:capability { setuid setgid setpcap net_bind_service };
+allow grover_rmt_daemon self:capability2 block_suspend;
+allow grover_rmt_daemon self:socket create_socket_perms;
+allowxperm grover_rmt_daemon self:socket ioctl 0xc304;
+allow grover_rmt_daemon grover_rmt_shadow:dir r_dir_perms;
+allow grover_rmt_daemon grover_rmt_shadow:file rw_file_perms;
+allow grover_rmt_daemon uio_device:chr_file rw_file_perms;
+allow grover_rmt_daemon grover_rmt_smemlog:chr_file rw_file_perms;
+allow grover_rmt_daemon sysfs:dir search;
+allow grover_rmt_daemon sysfs:lnk_file r_file_perms;
+r_dir_file(grover_rmt_daemon, grover_rmt_uio_sysfs)
+allow grover_rmt_daemon sysfs_wake_lock:file rw_file_perms;
+
+neverallow grover_rmt_daemon grover_rmt_nv_block:blk_file *;
+neverallow grover_rmt_init grover_rmt_nv_block:blk_file { write append setattr };

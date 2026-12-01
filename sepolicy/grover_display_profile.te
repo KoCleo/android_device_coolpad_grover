@@ -1,0 +1,8 @@
+# KOCO: Profile control only; no generic sysfs write grant.
+type sysfs_grover_display_profile, fs_type, sysfs_type;
+allow system_app sysfs_grover_display_profile:file { getattr open read write };
+allow init sysfs_grover_display_profile:file setattr;
+
+# KOCO: Allow storing only the Grover display profile property.
+type grover_display_profile_prop, property_type;
+set_prop(system_app, grover_display_profile_prop)

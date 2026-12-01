@@ -1,0 +1,9 @@
+<resources>
+    <!-- KOCO: Pixel clock, not a guaranteed FPS. -->
+    <string name="title">Display performance</string>
+    <string name="balanced">Balanced mode</string>
+    <string name="fast">High frame rate mode</string>
+    <string name="details">Balanced mode saves power. High frame rate mode keeps scrolling smoother.</string>
+    <string name="unavailable">Display speed control is unavailable on this kernel.</string>
+    <string name="failed">Could not change display speed.</string>
+</resources>

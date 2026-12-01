@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KOCO: iFlytek Watch is a normal, originally signed system app on Grover. -->
+    <string name="config_productDefaultIme" translatable="false">com.iflytek.inputmethod.wear.xiaomi/com.iflytek.inputmethod.wear.FlyIME</string>
+</resources>

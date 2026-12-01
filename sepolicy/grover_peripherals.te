@@ -1,0 +1,17 @@
+type grover_wcnss, domain;
+type grover_wcnss_exec, exec_type, vendor_file_type, file_type;
+type grover_wcnss_device, dev_type;
+type grover_bt_device, dev_type;
+
+init_daemon_domain(grover_wcnss)
+allow grover_wcnss grover_wcnss_device:chr_file rw_file_perms;
+allow grover_wcnss wifi_data_file:dir w_dir_perms;
+allow grover_wcnss wifi_data_file:file create_file_perms;
+set_prop(grover_wcnss, wifi_prop)
+allow hal_bluetooth_default grover_bt_device:chr_file rw_file_perms;
+
+# Scoped to the two read-only init mounts; no generic vfat or block access.
+type grover_firmware_file, fs_type, contextmount_type;
+type grover_persist_ro_file, fs_type, contextmount_type;
+r_dir_file(ueventd, grover_firmware_file)
+r_dir_file(hal_bluetooth_default, grover_persist_ro_file)

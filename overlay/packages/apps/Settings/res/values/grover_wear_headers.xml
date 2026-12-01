@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KOCO: Compact Watch header in Settings, including nested pages. -->
+    <style name="Theme.ActionBar" parent="@android:style/Widget.Material.ActionBar.Solid">
+        <item name="android:contentInsetStart">8dp</item>
+        <item name="android:height">48dp</item>
+    </style>
+    <style name="Theme.ActionBar.SubSettings" parent="Theme.ActionBar">
+        <item name="android:contentInsetStart">4dp</item>
+    </style>
+</resources>

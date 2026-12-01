@@ -1,0 +1,2 @@
+# llvmpipe's CPU shader JIT; keep SELinux enforcing and scope to display services.
+allow { surfaceflinger bootanim } self:process execmem;

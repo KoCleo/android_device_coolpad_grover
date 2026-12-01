@@ -1,0 +1,8 @@
+# Preserve the 16 KiB encryption footer from the stock recovery fstab.
+/dev/block/by-name/system    /system    ext4  ro,barrier=1  wait
+/dev/block/by-name/oem       /vendor   squashfs ro,offset=65536                           wait
+/dev/block/by-name/userdata  /data      ext4  defaults      wait,check,length=-16384
+/dev/block/by-name/cache     /cache     ext4  defaults      wait,check
+/dev/block/by-name/boot      /boot      emmc  defaults      defaults
+/dev/block/by-name/recovery  /recovery  emmc  defaults      defaults
+/dev/block/by-name/misc      /misc      emmc  defaults      defaults

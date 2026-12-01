@@ -1,0 +1,4 @@
+vendor.grover.audio. u:object_r:grover_audio_prop:s0
+persist.vendor.grover.audio. u:object_r:grover_audio_prop:s0
+# KOCO: Grover screen preference saved by its system-signed Settings page.
+persist.sys.grover.display.profile u:object_r:grover_display_profile_prop:s0

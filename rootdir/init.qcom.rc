@@ -1,0 +1,110 @@
+import /init.grover.audio.rc
+
+# Imported by Android init.rc via ro.hardware=qcom.
+# /dev/kmsg is preserved by the kernel's ramoops console on warm reboot.
+on early-init
+    loglevel 7
+    write /dev/kmsg "<6>grover-init: early-init"
+
+# Grover should boot Android when the bootloader starts off-mode charging.
+# Use the platform handoff to stop the charger class before late-init.
+on charger && property:ro.bootmode=charger
+    write /dev/kmsg "<6>grover-init: charger mode; starting Android"
+    setprop sys.boot_from_charger_mode 1
+
+# ueventd coldboot is complete by early-fs. Keep this independent of /data.
+on early-fs
+    write /dev/kmsg "<6>grover-init: early-fs; mounting cache for boot log"
+    mount_all /fstab.grover.cache --early
+    grover_bootlog early-fs
+
+# First-stage init already mounted /system and /vendor from the Grover DT.
+# Re-mounting them here fails with EBUSY and makes mount_all lose the data event.
+on fs
+    write /dev/kmsg "<6>grover-init: mount_all begin (/data only)"
+    mount_all /fstab.grover.data
+    write /dev/kmsg "<6>grover-init: mount_all action returned (check fs_mgr errors above)"
+    grover_bootlog fs
+    swapon_all /fstab.grover.data
+
+on post-fs
+    write /dev/kmsg "<6>grover-init: post-fs"
+    # lights.msm8909 runs as system; keep other sysfs permissions unchanged.
+    # KOCO: Only this display profile control is owned by the Settings UID.
+    chown system system /sys/devices/soc.0/78ba000.spi/spi_master/spi0/spi0.0/display_profile
+    chown system system /sys/class/leds/lcd-backlight/brightness
+    chown system system /sys/class/timed_output/vibrator/enable
+    # Original signed WCNSS/DSP images; mount the factory partition read-only.
+    wait /dev/block/by-name/modem 5
+    mount vfat /dev/block/by-name/modem /firmware ro nosuid nodev noexec shortname=lower,uid=0,gid=0,fmask=133,dmask=022,context=u:object_r:grover_firmware_file:s0
+    # Factory BT NV is provisioned per device. Do not generate or overwrite it.
+    wait /dev/block/by-name/persist 5
+    mount ext4 /dev/block/by-name/persist /persist ro nosuid nodev noexec noload,context=u:object_r:grover_persist_ro_file:s0
+
+
+# Set up ADB FunctionFS before the platform legacy USB triggers run on boot.
+on post-fs-data
+    # Apply Android's existing on-boot VM policy before zygote starts.
+    # Otherwise 32-bit patchoat's 512 MiB virtual region fails the kernel's
+    # early overcommit heuristic on this low-RAM board.
+    write /proc/sys/vm/overcommit_memory 1
+    write /dev/kmsg "<6>grover-init: applied Android VM policy before zygote"
+    write /dev/kmsg "<6>grover-init: post-fs-data; configuring ADB FunctionFS"
+    mkdir /dev/usb-ffs 0770 shell shell
+    mkdir /dev/usb-ffs/adb 0770 shell shell
+    mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
+    wait /sys/class/android_usb/android0/f_ffs/aliases 5
+    write /sys/class/android_usb/android0/f_ffs/aliases adb
+    write /dev/kmsg "<6>grover-init: FunctionFS action returned"
+    chown wifi wifi /sys/module/wlan/parameters/fwpath
+
+# Init runs early-boot before starting the HAL class. The built-in Prima
+# driver waits (bounded) for WCNSS NV on the first fwpath write. Init
+# continues if the WLAN write fails so unrelated services still boot.
+on early-boot
+    # Factory MSM8909 steady-state caps; CPU0 controls the shared 0-3 policy.
+    # Leave the existing SoC thermal controls and dynamic GPU governor intact.
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 800000
+    wait /sys/class/kgsl/kgsl-3d0/devfreq/max_freq 3
+    write /sys/class/kgsl/kgsl-3d0/devfreq/max_freq 200000000
+    start grover-wcnss
+    write /sys/module/wlan/parameters/fwpath sta
+
+service grover-wcnss /vendor/bin/wcnss_service
+    class main
+    user system
+    group system wifi radio
+    disabled
+    oneshot
+
+service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
+    -iwlan0 -Dnl80211 -c/data/misc/wifi/wpa_supplicant.conf \
+    -I/vendor/etc/wifi/wpa_supplicant_overlay.conf \
+    -O/data/misc/wifi/sockets -e/data/misc/wifi/entropy.bin -g@android:wpa_wlan0
+    class main
+    socket wpa_wlan0 dgram 660 wifi wifi
+    disabled
+    oneshot
+
+on boot
+    write /dev/kmsg "<6>grover-init: boot action"
+    grover_bootlog boot
+
+# KOCO: Restore only recognized saved choices once during boot; kernel defaults to balanced.
+on property:ro.persistent_properties.ready=true
+    trigger grover-restore-display-profile
+
+on grover-restore-display-profile && property:persist.sys.grover.display.profile=fast
+    write /sys/devices/soc.0/78ba000.spi/spi_master/spi0/spi0.0/display_profile fast
+
+on property:init.svc.adbd=running
+    write /dev/kmsg "<6>grover-init: adbd running"
+    grover_bootlog adbd
+
+on property:init.svc.zygote=running
+    write /dev/kmsg "<6>grover-init: zygote running"
+    grover_bootlog zygote
+
+on property:sys.boot_completed=1
+    write /dev/kmsg "<6>grover-init: sys.boot_completed=1"
+    grover_bootlog complete
