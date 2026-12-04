@@ -65,6 +65,9 @@ TARGET_SCREEN_WIDTH=240
 ANDROID_COMPILE_WITH_JACK:=false
 
 BOARD_SEPOLICY_DIRS += $(GROVER_PATH)/sepolicy
+
+# The ramdisk init has to tell an explicit power-off from a cold charger boot.
+TARGET_INIT_GROVER_CHARGER_POLICY := true
 DEVICE_MANIFEST_FILE := $(GROVER_PATH)/manifest.xml
 
 # Grover uses the MSM8909 WCNSS and SMD Bluetooth, not a UART controller.

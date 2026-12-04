@@ -6,16 +6,27 @@ on early-init
     loglevel 7
     write /dev/kmsg "<6>grover-init: early-init"
 
-# Grover should boot Android when the bootloader starts off-mode charging.
-# Use the platform handoff to stop the charger class before late-init.
+# Only charger mode needs this early, read-only view of the existing cache.
+# The policy releases it before the regular early-fs mount below.
 on charger && property:ro.bootmode=charger
-    write /dev/kmsg "<6>grover-init: charger mode; starting Android"
-    setprop sys.boot_from_charger_mode 1
+    wait /dev/block/by-name/cache 5
+    mount ext4 /dev/block/by-name/cache /cache ro nosuid nodev noexec
+    grover_charger_policy enter
+
+on grover-stay-in-charger
+    start grover-offmode-charger
+
+service grover-offmode-charger /charger
+    class charger
+    seclabel u:r:charger:s0
+    disabled
+    oneshot
 
 # ueventd coldboot is complete by early-fs. Keep this independent of /data.
 on early-fs
     write /dev/kmsg "<6>grover-init: early-fs; mounting cache for boot log"
     mount_all /fstab.grover.cache --early
+    grover_charger_policy clear
     grover_bootlog early-fs
 
 # First-stage init already mounted /system and /vendor from the Grover DT.
@@ -25,6 +36,8 @@ on fs
     mount_all /fstab.grover.data
     write /dev/kmsg "<6>grover-init: mount_all action returned (check fs_mgr errors above)"
     grover_bootlog fs
+    # Select the fast codec before fs_mgr sets the zRAM disk size and activates swap.
+    write /sys/block/zram0/comp_algorithm lz4
     swapon_all /fstab.grover.data
 
 on post-fs
@@ -44,6 +57,10 @@ on post-fs
 
 # Set up ADB FunctionFS before the platform legacy USB triggers run on boot.
 on post-fs-data
+    # All four A7s remain available to the top app, foreground and system services.
+    # Keep ordinary background apps on two cores and system-background helpers on three.
+    write /dev/cpuset/background/cpus 0-1
+    write /dev/cpuset/system-background/cpus 0-2
     # Apply Android's existing on-boot VM policy before zygote starts.
     # Otherwise 32-bit patchoat's 512 MiB virtual region fails the kernel's
     # early overcommit heuristic on this low-RAM board.

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:background="?android:attr/colorBackground"
+    android:orientation="vertical" android:background="@color/watch_power_surface"
     android:fitsSystemWindows="true">
     <TextView android:id="@+id/watch_power_menu_heading"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:minHeight="34dp" android:gravity="center"
+        android:minHeight="@dimen/watch_power_heading_min_height" android:gravity="center"
         android:maxLines="1" android:ellipsize="end"
         android:paddingStart="8dp" android:paddingEnd="8dp"
-        android:textColor="?android:attr/textColorPrimary" android:textSize="16sp"
+        android:textColor="@color/watch_power_label" android:textSize="@dimen/watch_power_heading_text_size"
         android:textStyle="bold" />
     <android.support.v7.widget.RecyclerView
         android:id="@+id/watch_power_action_list"

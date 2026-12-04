@@ -44,9 +44,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.frp.pst=/dev/block/by-name/config \
     ro.sf.lcd_density=160 \
     ro.config.low_ram=true \
+    ro.config.light_idle_delay_ms=120000 \
     ro.config.report_charger_without_battery=true \
     ro.config.disable_ui_animations=true \
     ro.config.animator_duration_scale=0.5
+
+# A long press in off-mode charging continues this boot via Android init.
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.enable_boot_charger_mode=true
 
 # Grover's 3.10 Android USB gadget uses the legacy android_usb sysfs path.
 ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)

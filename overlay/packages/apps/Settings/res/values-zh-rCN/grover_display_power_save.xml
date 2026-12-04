@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grover_display_power_save">省电模式已开启，屏幕当前使用均衡模式。</string>
+</resources>

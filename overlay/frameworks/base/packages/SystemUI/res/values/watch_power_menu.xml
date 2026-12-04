@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="config_watchPowerMenu">true</bool>
+    <!-- Match the Settings heading; give scaled power actions a little extra size. -->
+    <dimen name="watch_power_action_text_size">20sp</dimen>
+    <dimen name="watch_power_status_text_size">14sp</dimen>
+    <dimen name="watch_power_heading_text_size">16sp</dimen>
+    <dimen name="watch_power_heading_min_height">34dp</dimen>
 </resources>

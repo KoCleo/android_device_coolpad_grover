@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_settings_tiles_default" translatable="false">wifi,bt,dnd,battery</string>
+    <bool name="config_groverBatterySaverDisplayProfile">true</bool>
+    <bool name="config_groverUnifiedVolumeSlider">true</bool>
+</resources>

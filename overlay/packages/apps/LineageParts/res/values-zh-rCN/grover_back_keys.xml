@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grover_back_key">实体返回键</string>
+    <string name="grover_back_single">单击</string>
+    <string name="grover_back_double">双击</string>
+    <string name="grover_back_long">长按</string>
+    <string name="grover_back_action_back">返回</string>
+    <string name="grover_back_action_home">桌面</string>
+</resources>

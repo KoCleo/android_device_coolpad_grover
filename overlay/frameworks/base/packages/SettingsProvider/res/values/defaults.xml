@@ -2,6 +2,7 @@
 <resources>
     <fraction name="def_window_animation_scale">0%</fraction>
     <fraction name="def_window_transition_scale">0%</fraction>
+    <integer name="def_screen_off_timeout">30000</integer>
     <bool name="def_stay_on_while_plugged_in">false</bool>
     <integer name="def_lock_screen_show_notifications">0</integer>
 </resources>
